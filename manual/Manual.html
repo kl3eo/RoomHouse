@@ -449,14 +449,14 @@ It has since been run inside the <a href="/space/" target=new>xTER SafeContainer
 <h3 id="1.1">1 - Requirements</h3>
 <p id="buildsurl">
 	Make sure your router has a static IP in internet. This is necessary to access R-H Tower from outside.
-	6Gb RAM at least is required of the host as well as 4 Gb of free space specially for R-H files.
+	About 6Gb RAM is required on the host as well as 4Gb of free space for R-H files.
 </p>
 
 <p>
-	Technically Room-House Tower is a Linux virtual machine that runs inside VirtualBox (C) by Oracle.
+	Technically Room-House Tower is a Linux virtual machine (VM) that runs inside VirtualBox (C) by Oracle, or within ProxMox.
 	On Linux, macOS, Windows, you can simply install VirtualBox from Oracle's site <a href="https://www.virtualbox.org/" target=new>virtualbox.org</a>.
 	No extension pack is required. The oldest tested version of VB to run Room-House is 6.1.22. The newest supported one is 6.1.50. 
-	-- Please notice that for Room-House Tower we do not RECOMMEND the use of the 7.* VirtualBox versions since they are not Licence compatible, and they ARE WITH known issues.
+	-- Please notice that for Room-House Tower we do not advise the use of the 7.* VirtualBox versions since they are not Licence compatible, and they ARE WITH known issues.
 </p>
 
 </section>
@@ -542,8 +542,8 @@ vboxmanage modifyvm RH --boot1 disk --boot2 none --boot3 none --boot4 none
 <p>
 1. Username - type "demo"
 2. Password - type "demo"
-3. IP - type ANY free IP address from your local subnet. If your router is "192.168.0.1" and your host computer is "192.168.0.10", then may be "192.168.0.100" is free? You can try it.
-4. Gateway - type "192.168.0.1" or "192.168.1.1" or whatever your local subnet router's internal IP is.
+3. IP - type ANY free IP address from your local subnet. If your router is "192.168.88.1" and your host computer is "192.168.88.102", then may be "192.168.88.201" is free? You can try it.
+4. Gateway - type "192.168.88.1" or "192.168.89.1" or whatever your local subnet router internal IP is.
 5. Leave it blank, it's not required now.
 </p>
 <aside class="warnbox">
@@ -627,8 +627,8 @@ In this example picture above, the tower's name default is "uti", and its intern
 </aside>
 
 <p>
-	To access the WebAdmin after the first Tower startup, go to URL: "https://192.168.8.100/cgi/genc/cp" 
-	- here we assume "192.168.0.100" is IP you've chosen on the "blue screen" during the startup.
+	To access the WebAdmin after the first Tower startup, go to URL: "https://192.168.88.201/cgi/genc/cp" 
+	- here we assume "192.168.88.201" is IP you've chosen on the "blue screen" during the startup.
 </p>
 <p>
 	Please ignore the browser warning or complaining about the wrong certificate, because you're accessing the internal local IP and not the fully qualified
@@ -677,10 +677,10 @@ After success in uploading new RSA certs, wait for about 1 min till you see "OK"
 <h3 id="2.4">4 - Port Forwarding</h3>
 <p>
 	To access Room-House from internet, TCP port 443 must be open. This is very true when your host has a direct link to internet. However,
-	in most cases it is behind the firewall of your router. This is why the port forwarding is required. From the router, requests are forwarded to TCP port 443 on "192.168.0.100" which is what
+	in most cases it is behind the firewall of your router. This is why the port forwarding is required. From the router, requests are forwarded to TCP port 443 on "192.168.88.201" which is what
 	you've assigned to the VM and typed in the "blue screen" form during the startup. Now you have to configure the "Port Forwarding" on your router. 
-	If the router's port 443 is not busy yet, assign this port to be forwarded to "192.168.0.100" port 443. But if it is busy, like by the host's Apache running on it, 
-	configure your host's Apache config to proxy based on "name.domain" to your virtual machine's Apache: (see example)
+	If the router's port 443 is free, assign it to be forwarded to "192.168.88.201" port 8443. But if it is being used by an HTTPS server running on it, 
+	configure its config to proxy "yourname.yourdomain" to your virtual machine's Apache: (see example)
 </p>
 <figure class="codebox"><pre><code>
 
@@ -701,19 +701,19 @@ ProxyPreserveHost On
 ProxyRequests Off
 
 RewriteEngine On
-RewriteRule /(.*) wss://192.168.88.100:8443/$1 [P,L]
+RewriteRule /(.*) wss://192.168.88.201:8443/$1 [P,L]
 RewriteCond %{HTTP:Upgrade} !=websocket [NC]
-RewriteRule /(.*) https://192.168.88.100:8443/$1 [P,L]
+RewriteRule /(.*) https://192.168.88.201:8443/$1 [P,L]
 
-ProxyPass / https://192.168.88.100:443/
-ProxyPassReverse / https://192.168.88.100:443/
+ProxyPass / https://192.168.88.201:443/
+ProxyPassReverse / https://192.168.88.201:443/
 
-ProxyPass "/groupcall" "wss://192.168.88.100:8443/groupcall"
-ProxyPassReverse "/groupcall" "wss://192.168.88.100:8443/groupcall"
+ProxyPass "/groupcall" "wss://192.168.88.201:8443/groupcall"
+ProxyPassReverse "/groupcall" "wss://192.168.88.201:8443/groupcall"
 
 </code></pre></figure>
 <p>
-	Besides 443, you have to forward the range 1025-65535 of the UDP ports from the router to the VM. 
+	Other than HTTPS worker port 443, you have to forward the range 1025-65535 of the UDP ports from the router to the VM. 
 </p>
 <p>
 And if there's no separate router but your host computer (e.g. notebook) is plugged directly in the provider's socket? - Things are easier then, see example:
@@ -900,7 +900,7 @@ RewriteRule \.php.* - [F,L]
 ---log
 /VirtualHost
 </code></pre>
-NB: in the config above we assume that the bridged adapter on (2) has been given IP 192.168.88.201, this is it.
+NB: in the config above we assume that the bridged adapter on (2) has been assigned IP 192.168.88.201, this is it.
 </p>
 <p>
 Now open https://yourname.yourdomain:8444 - And everything works fine. The WebAdmin then would be at https://yourname.yourdomain:8444/cgi/genc/cp. 
