@@ -357,7 +357,7 @@ button {
 <body>
 	<!-- a name="top" class="return-link" href="/">&lt;- Return to Room-House.com</a -->
 	<h1>Room-House Tower Owner's Manual</h1>
-	<p>for version 1.46 released in August 2026</p>
+	<p>for version 1.47 released in December 2026</p>
 	<div id="toc">
 <a href="#0" class="section-header">0 - Introduction</a>
 <ul>
@@ -382,6 +382,8 @@ button {
 <li><a href="#2.7">2.7 - Cinemas Configuration</a></li>
 <li><a href="#2.8">2.8 - Changing Host Name</a></li>
 <li><a href="#2.9">2.9 - Work Without DNS</a></li>
+<li><a href="#2.10">2.10 - Bypass Port Filters</a></li>
+<li><a href="#2.11">2.11 - Using TURN Server</a></li>
 </ul>
 <a href="#3" class="section-header">3 - Backup</a>
 <ul>
@@ -709,12 +711,26 @@ ProxyPassReverse / https://192.168.88.100:443/
 ProxyPass "/groupcall" "wss://192.168.88.100:8443/groupcall"
 ProxyPassReverse "/groupcall" "wss://192.168.88.100:8443/groupcall"
 
-</code></pre>
-
-</figure>
+</code></pre></figure>
 <p>
 	Besides 443, you have to forward the range 1025-65535 of the UDP ports from the router to the VM. 
 </p>
+<p>
+And if there's no separate router but your host computer (e.g. notebook) is plugged directly in the provider's socket? - Things are easier then, see example:
+</p>
+<img src="/img/man8a.jpg">
+<p>
+Use ifconfig utility first to create a "virtual" NIC, then use iptables to PREROUTE/POSTROUTE as much as required
+<pre><code>
+ifconfig enp0s31f6:1 192.168.88.99
+</code></pre>
+ -- this IP is some free one, doesn't really matter what we assign here to our new "virtual" NIC
+</p>
+<pre><code>
+iptables -t nat -A POSTROUTING -o enp0s31f6 -s 192.168.88.0/24 -j MASQUERADE
+iptables -t nat -A PREROUTING -p udp -i enp0s31f6 -m multiport --dport 1025:65535 -j DNAT --to 192.168.88.201:1025-65535
+</code></pre>
+
 <p>
 	NB: if working without domain names, e.g. no DNS available, forward TCP port 8443 from the router to the VM and then ignore browser's cert warning for https://your_external_ip:8443.
 </p>
@@ -849,6 +865,64 @@ Ignore the browser warning and complains about SSL certificate - because you're 
 NB: if the port 443 is free, then the URL is just https://your_ip and https://your_ip/cgi/genc/cp, i.e. no 8443 port required.
 </p>
 <img src="/img/man12a.jpg">
+</section>
+<section>
+<h3 id="2.10">10 - Bypass Port Filters</h3>
+<p>
+Some Internet providers would give us a Static IP if we ask - and charge extra payment for it, sure. However, they might as well setup some inconvenience on this static IP by filtering off our most needed ports - 80 and 443, as it happens.
+</p>
+<p>
+This can be handled in many ways depending on the circumstance. For example, if I got a "real" box (1) with VirtualBox VM (2) with Room-House Tower, 
+- I'd setup the Apache proxy on (1) in such way that it would proxy the outside requests for some "upper" port to the correct destination (2), like this:
+<pre><code>
+VirtualHost _default_:8444
+
+ServerName yourname.yourdomain
+
+---headers
+...
+
+RewriteEngine On
+RewriteRule /(.*)           wss://192.168.88.201:8443/$1 [P,L]
+RewriteCond %{HTTP:Upgrade} !=websocket [NC]
+RewriteRule /(.*)           https://192.168.88.201:8443/$1 [P,L]
+
+ProxyPass / https://192.168.88.201:8443/
+ProxyPassReverse / https://192.168.88.201:8443/
+
+ProxyPass "/groupcall" "wss://192.168.88.201:8443/groupcall"
+ProxyPassReverse "/groupcall" "wss://192.168.88.201:8443/groupcall"
+
+RewriteRule \.php.* - [F,L]
+
+---ssl certs etc.
+...
+---log
+/VirtualHost
+</code></pre>
+NB: in the config above we assume that the bridged adapter on (2) has been given IP 192.168.88.201, this is it.
+</p>
+<p>
+Now open https://yourname.yourdomain:8444 - And everything works fine. The WebAdmin then would be at https://yourname.yourdomain:8444/cgi/genc/cp. 
+This way we have bypassed the provider's filtering on standard HTTPS port 443.
+</p>
+</section>
+<section>
+<h3 id="2.11">11 - Using TURN server</h3>
+<p>
+Sometimes you may be in need of extra helper to setup the Tower - when no streams pass through, and instead of picture/sound in another "guest" browser there is a dumb&muted square. 
+</p>
+<p>
+It happens when Towers are setup in complex networks with obstacles - like behind a weird Firewall. In such case, this one is an important setting in WebAdmin (see picture): 
+</p>
+<img src="/img/man12c.jpg">
+<p>
+Default setting is "External_IP" (green, left column) - in most cases it works fine! But in an unfortunate case, the "TURN" option becomes green after you click on "change" and hit enter (right column).
+</p>
+<p>
+Now check your "guest" browser after Ctrl+R, and instead of the dumb square you'd receive the stream, see the picture and hear the sound! Miracles happen, too. Here 127.0.0.1 is our internal TURN server inside the Tower 
+but if you know a good external one, just type it instead of 127.0.0.1 and hit enter.
+</p>
 </section>
 </section>
 <section>
