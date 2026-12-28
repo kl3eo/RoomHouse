@@ -436,9 +436,9 @@ configurability, and extensibility in mind. The server is written in Java, and t
 <section>
 <h3 id="0.3">3 - History</h3>
 <p>
-	Room-House was created in early 2021 by <a href="mailto:alex@room-house.com">kl3eo</a> (a.k.a. Alex Shevlaquov) as a study and replacement for the Kurento's team Java client/server sample app.
-It's designed with a purpose to be better performing and more configurable than the original sample app. 
-It has since been run inside the <a href="/space/" target=new>xTER SafeContainer</a> to make its deploy as easy as possible. Room-House inside an xTER makes up the basis for the Room-House Tower.
+	Room-House was started in early months of 2021 by <a href="mailto:alex@room-house.com">kl3eo</a> (a.k.a. Alex Shevlaquov) as a fork of the Kurento's Java client/server sample code.
+It's designed with a purpose to perform better and be more configurable than the original sample app. 
+It has been designed to run inside the <a href="/space/" target=new>xTER SafeContainer</a> to make it as easy running as possible.
 </p>
 
 </section>
@@ -448,32 +448,32 @@ It has since been run inside the <a href="/space/" target=new>xTER SafeContainer
 <section>
 <h3 id="1.1">1 - Requirements</h3>
 <p id="buildsurl">
-	Make sure your router has a static IP in internet. This is necessary to access R-H Tower from outside.
-	About 6Gb RAM is required on the host as well as 4Gb of free space for R-H files.
+	Make sure your router receives a static IP in internet. This is necessary to access R-H Tower from outside.
+	About 6Gb RAM is required on the primary host as well as 4Gb of its free space for storing R-H files.
 </p>
 
 <p>
-	Technically Room-House Tower is a Linux virtual machine (VM) that runs inside VirtualBox (C) by Oracle, or within ProxMox.
+	Technically Room-House Tower is a Linux virtual machine (VM) that runs inside VirtualBox (C) by Oracle, or within ProxMox VM.
 	On Linux, macOS, Windows, you can simply install VirtualBox from Oracle's site <a href="https://www.virtualbox.org/" target=new>virtualbox.org</a>.
-	No extension pack is required. The oldest tested version of VB to run Room-House is 6.1.22. The newest supported one is 6.1.50. 
-	-- Please notice that for Room-House Tower we do not advise the use of the 7.* VirtualBox versions since they are not Licence compatible, and they ARE WITH known issues.
+	No extension pack is required. The oldest tested version of VB with Room-House is 6.1.22. The latest supported one is 6.1.50. 
+	-- Please notice that for Room-House Tower, we do not advise usage of the 7.* VirtualBox versions since they are not fully compatible, and they ARE WITH known issues.
 </p>
 
 </section>
 <section>
 <h3 id="1.2">2 - Setting up the Virtual Machine</h3>
 <p>
-	The simplest way is to use our setup scripts fow Windows or Linux/macOS. Before running any of them, download the small boot file "loop_rh_demo.vdi" from <a href="https://github.com/kl3eo/RoomHouse/tree/main/boot/rh" target=new>github</a>
-.	On Linux, place it to "/opt" folder where the script will find it. On Windows, place it to the new folder which is created by the script (see the code).
+	The simplest way is to start and run our setup scripts fow Windows or Linux/macOS. Before doing this, download the small boot file "loop_rh_demo.vdi" from <a href="https://github.com/kl3eo/RoomHouse/tree/main/boot/rh" target=new>github</a>
+.	On Linux, place it to "/opt" folder where the script will find it. On Windows, place it to the new folder which is created by the script (see the code below).
 </p>
 
 <p>
-	Start the graphics VirtualBox Manager to see the details. On Linux, make sure the "vboxdrv" driver is active with "service vboxdrv status" command.
+	Start the graphics VirtualBox Manager to check the details. On Linux, make sure the "vboxdrv" driver is active with "service vboxdrv status" command.
 </p>
 
 <h4 id="creatingonlinux">Linux/macOS</h4>
 <p>
-	On Linux or Mac, here is our script to create the virtual machine name "RH".
+	On Linux or Mac it's our script to create a virtual machine name "RH".
 </p>
 <figure class="codebox"><pre><code>
 #!/bin/bash
@@ -501,11 +501,11 @@ vboxmanage modifyvm RH --boot1 disk --boot2 none --boot3 none --boot4 none
 
 <h4 id="creatingonwindows">Windows</h4>
 <p>
-	If you prefer to run on Windows, here is our script for it - replace "Bob" with your Windows user's name, 
-	then please run each of nine commands one by one, #1..#9 to make sure every one is successful. If you encountered an error, 
-	remove the "RH" virtual machine in the graphics VirtualBox Manager, then start from the scratch.
-	Also replace "Intel(R) Ethernet Connection I219-LM" in command #3 with your host's network adapter's name. You can learn what it is from the graphics VirtualBox Manager 
-	(see picture). Copy the adapter's name from there and paste it between the quotes after the --bridgeadapter1 flag where now it's "Intel(R) Ethernet Connection I219-LM".
+	If you select to run R-H Tower on Windows, it's our script for it - please replace "Bob" with your Windows user's name, 
+	then run each of nine commands one by one, #1..#9 to make sure each one is successful. If you'd encounter an error, 
+	remove the "RH" virtual machine in the graphics VirtualBox Manager - choose "with all files" removal option, then start&run the script commands one by one again.
+	Important: replace "Intel(R) Ethernet Connection I219-LM" in command #3 with your host network adapter name. You can learn what it is from the graphics VirtualBox Manager 
+	(see picture). Copy the adapter name from there and paste it between the quotes after the --bridgeadapter1 flag instead of "Intel(R) Ethernet Connection I219-LM".
 </p>
 	<img src="/img/man1.png">
 
@@ -543,7 +543,7 @@ vboxmanage modifyvm RH --boot1 disk --boot2 none --boot3 none --boot4 none
 1. Username - type "demo"
 2. Password - type "demo"
 3. IP - type ANY free IP address from your local subnet. If your router is "192.168.88.1" and your host computer is "192.168.88.102", then may be "192.168.88.201" is free? You can try it.
-4. Gateway - type "192.168.88.1" or "192.168.89.1" or whatever your local subnet router internal IP is.
+4. Gateway - type "192.168.88.1", or whatever your local subnet router internal IP is. NB: read #2.4 in case there's no router (i.e. direct connection).
 5. Leave it blank, it's not required now.
 </p>
 <aside class="warnbox">
@@ -620,10 +620,10 @@ In this example picture above, the tower's name default is "uti", and its intern
 	Please <span style="font-weight:bold">write down</span> the admin's new password which shows <span style="font-weight:bold">after clicking on the red exclamation [!]</span>. After that, click on "Save" and re-login, testing your new admin password.
 </p>
 <aside class="warnbox">
-	If you didn't write down your new admin's password and can't remember it, you will have to re-build this virtual machine if you created a Snapshot (see 3.1 below), or even drop it - 
-	then replace file "loop.vdi" located in your VB folder with the same file from the github or received from R-H team. Doing this, you lose all changes to the R-H configuration that you may have done so far. 
-	Restart your VM and change the default password again - but this time, please write down the new admin password! -- Please be advised to lock your computer while going out, because someone can change the admin's password! 
-	Anyone who has access to your computer may do so and then login to WebAdmin as you - to prevent this, lock your computer screen before leaving your place, or just Logout from WebAdmin by click in the right corner of the upper Menu.
+	If you don't write down your new admin's password and can't remember it, you will have to re-build this virtual machine if you created a Snapshot (see 3.1 below), or else remove it - 
+	then replace file "loop.vdi" located in your VB folder with the same file from the github, or received from us directly. Doing this, you lose all changes to the R-H configuration that you may have done so far. 
+	Restart your VM and change the default password again - but this time, please write down the new admin password! -- Please be advised to lock your computer while being away, because someone can change the admin's password! 
+	Anyone who has access to your computer may do so and then login to WebAdmin as you - to prevent this, lock your computer screen before going away, or just 'Logout' from WebAdmin in the upper Menu.
 </aside>
 
 <p>
@@ -676,11 +676,11 @@ After success in uploading new RSA certs, wait for about 1 min till you see "OK"
 <section>
 <h3 id="2.4">4 - Port Forwarding</h3>
 <p>
-	To access Room-House from internet, TCP port 443 must be open. This is very true when your host has a direct link to internet. However,
-	in most cases it is behind the firewall of your router. This is why the port forwarding is required. From the router, requests are forwarded to TCP port 443 on "192.168.88.201" which is what
-	you've assigned to the VM and typed in the "blue screen" form during the startup. Now you have to configure the "Port Forwarding" on your router. 
-	If the router's port 443 is free, assign it to be forwarded to "192.168.88.201" port 8443. But if it is being used by an HTTPS server running on it, 
-	configure its config to proxy "yourname.yourdomain" to your virtual machine's Apache: (see example)
+	To access Room-House Tower from internet a TCP port must be open on the router, & normally this port is 443 & the host is behind the firewall in a local subnet. 
+	This is why the port forwarding is required. From the router packets are forwarded to TCP port 8443 on "192.168.88.201", - which is what
+	you've assigned to the VM on the 'blue screen' during the startup. Now you have to configure Port Forwarding on your router. 
+	If the router's port 443 is free, then forward it to "192.168.88.201" port 8443. But if it is already in use by another HTTPS server, 
+	configure this server to proxy "yourname.yourdomain" to the Apache on the VM: (see example for host& Apache)
 </p>
 <figure class="codebox"><pre><code>
 
@@ -713,26 +713,26 @@ ProxyPassReverse "/groupcall" "wss://192.168.88.201:8443/groupcall"
 
 </code></pre></figure>
 <p>
-	Other than HTTPS worker port 443, you have to forward the range 1025-65535 of the UDP ports from the router to the VM. 
+	Other than HTTPS worker port, you have to forward the range 1025-65535 of the UDP ports from the router to the VM. 
 </p>
 <p>
-And if there's no separate router but your host computer (e.g. notebook) is plugged directly in the provider's socket? - Things are easier then, see example:
+And if there's no router & your host computer (e.g. notebook) is plugged directly in the provider's socket? - Things are easier then, as in this example:
 </p>
-<img src="/img/man8a.jpg">
+<img src="/img/man8a.jpg"><br><br>
 <p>
-Use ifconfig utility first to create a "virtual" NIC, then use iptables to PREROUTE/POSTROUTE as much as required
+Use ifconfig utility to create a "virtual" NIC, then use iptables to PREROUTE/POSTROUTE as much as required:
 <pre><code>
 ifconfig enp0s31f6:1 192.168.88.99
 </code></pre>
- -- this IP is some free one, doesn't really matter what we assign here to our new "virtual" NIC
+ .. this IP "99" is a free one, & we assign it to our new "virtual" NIC named "enp0s31f6:1" & then use as 'Gateway' ( = field#4) on the 'blue screen'.
 </p>
 <pre><code>
 iptables -t nat -A POSTROUTING -o enp0s31f6 -s 192.168.88.0/24 -j MASQUERADE
 iptables -t nat -A PREROUTING -p udp -i enp0s31f6 -m multiport --dport 1025:65535 -j DNAT --to 192.168.88.201:1025-65535
 </code></pre>
-
+ .. and this IP "201" is also a free one, & we assign it to our new VM as field #3 on the 'blue screen'. See how we do in the MP4 video found in 'rh' folder on the github.
 <p>
-	NB: if working without domain names, e.g. no DNS available, forward TCP port 8443 from the router to the VM and then ignore browser's cert warning for https://your_external_ip:8443.
+	NB: if working without domain names, e.g. no DNS available, forward TCP port e.g. 443 from the router to the VM and then ignore browser's cert warning for https://your_external_ip:port.
 </p>
 <aside class="warnbox">
 	If you've found port forwarding difficult, as you must have, discuss these matters with your system administrator.
