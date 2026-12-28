@@ -12,4 +12,4 @@ It's fully functional but without maybe some exceptionally useful features.
 
 It's "demo/demo" login and password on the blue screen.
 
-Please read the Manual at https://room-house.com/Manual.html how to get to the blue screen.
+Please read the Manual.html how to get to the blue screen.
