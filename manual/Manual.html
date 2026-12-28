@@ -1,4 +1,4 @@
-<!-- https://room-house.com/Manual.html -->
+<!-- /Manual.html -->
 <!DOCTYPE html>
 <html lang="en"><head>
 <meta http-equiv="content-type" content="text/html; charset=UTF-8">
@@ -6,7 +6,7 @@
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<title>Room-House Tower Owner's Manual</title>
 	<meta name="description" content="This is the Room-House Tower Owner's Manual. It is intended as a guide on how to operate the basics, as well as an introduction to some advanced features.">
-	<link rel="canonical" href="https://room-house.com/">
+	<link rel="canonical" href="/">
 	<style>
 		@font-face {
 	font-family: 'Montserrat';
@@ -355,9 +355,9 @@ button {
 	</style>
 </head>
 <body>
-	<!-- a name="top" class="return-link" href="https://room-house.com/">&lt;- Return to Room-House.com</a -->
+	<!-- a name="top" class="return-link" href="/">&lt;- Return to Room-House.com</a -->
 	<h1>Room-House Tower Owner's Manual</h1>
-	<p>version 1.42 - December 6, 2024.</p>
+	<p>for version 1.46 released in August 2026</p>
 	<div id="toc">
 <a href="#0" class="section-header">0 - Introduction</a>
 <ul>
@@ -377,7 +377,15 @@ button {
 <li><a href="#2.2">2.2 - Login & Password</a></li>
 <li><a href="#2.3">2.3 - Settings</a></li>
 <li><a href="#2.4">2.4 - Port Forwarding</a></li>
-<li><a href="#2.5">2.5 - Users & Aparts</a></li>
+<li><a href="#2.5">2.5 - Tenants & Aparts</a></li>
+<li><a href="#2.6">2.6 - Apart Configuration</a></li>
+<li><a href="#2.7">2.7 - Cinemas Configuration</a></li>
+<li><a href="#2.8">2.8 - Changing Host Name</a></li>
+<li><a href="#2.9">2.9 - Work Without DNS</a></li>
+</ul>
+<a href="#3" class="section-header">3 - Backup</a>
+<ul>
+<li><a href="#3.1">3.1 - VirtualBox Snapshot</a></li>
 </ul>
 </div>
 <div id="manual-content">
@@ -399,13 +407,13 @@ button {
 <h4>Resources</h4>
 
 <ul>
-	<li><a href="https://room-house.com/">Room-House Homepage</a></li>
+	<li><a href="/">Room-House Homepage</a></li>
 	<li><a href="http://t.me/skypirl">Telegram Official</a></li>
 	<li><a href="https://twitter.com/RoomHouseOffic1">Twitter/X Official</a></li>
 	<li><a href="https://explorer.room-house.com">Explorer</a></li>
 	<li><a href="https://skypirl.net">Explorer Legacy</a></li>
 	<li><a href="https://subscan.room-house.com">Subscan</a></li>
-	<li><a href="mailto:alex@room-house.com">Support E-mail Address</a></li>
+	<li><a href="mailto:support@room-house.com">Support E-mail Address</a></li>
 </ul>
 
 <h4>Developer Resources</h4>
@@ -426,9 +434,9 @@ configurability, and extensibility in mind. The server is written in Java, and t
 <section>
 <h3 id="0.3">3 - History</h3>
 <p>
-	Room-House was created in early 2021 by <a href="mailto:alex@room-house.com">kl3eo</a> as a replacement for the Kurento's Java client/server sample app.
-It's designed with a purpose to be performing better and be more configurable than the original sample app. 
-It has since been run inside the <a href="https://room-house.com/space/" target=new>xTER SafeContainer</a> to make its use as easy as possible. Room-House inside the xTER container makes up for the Room-House Tower.
+	Room-House was created in early 2021 by <a href="mailto:alex@room-house.com">kl3eo</a> (a.k.a. Alex Shevlaquov) as a study and replacement for the Kurento's team Java client/server sample app.
+It's designed with a purpose to be better performing and more configurable than the original sample app. 
+It has since been run inside the <a href="/space/" target=new>xTER SafeContainer</a> to make its deploy as easy as possible. Room-House inside an xTER makes up the basis for the Room-House Tower.
 </p>
 
 </section>
@@ -438,23 +446,23 @@ It has since been run inside the <a href="https://room-house.com/space/" target=
 <section>
 <h3 id="1.1">1 - Requirements</h3>
 <p id="buildsurl">
-	For Windows, Linux or Mac, the same demand is having a static (fixed) IP for the host that runs the Room-House inside the container.
-	6Gb RAM at least is required of the host, as well as 4 Gb of free disk specially for the R-H files.
+	Make sure your router has a static IP in internet. This is necessary to access R-H Tower from outside.
+	6Gb RAM at least is required of the host as well as 4 Gb of free space specially for R-H files.
 </p>
 
 <p>
-	Room-House Tower is normally a Linux virtual machine that runs in VirtualBox (C) by Oracle.
+	Technically Room-House Tower is a Linux virtual machine that runs inside VirtualBox (C) by Oracle.
 	On Linux, macOS, Windows, you can simply install VirtualBox from Oracle's site <a href="https://www.virtualbox.org/" target=new>virtualbox.org</a>.
-	No extension pack is required. The oldest tested version of VB to run Room-House is 6.1.22. 
-	The most tested is 6.1.46 - please keep in mind the we don't recommend using VirtualBox versions starting from 7.0 and up due to their newer license.
+	No extension pack is required. The oldest tested version of VB to run Room-House is 6.1.22. The newest supported one is 6.1.50. 
+	-- Please notice that for Room-House Tower we do not RECOMMEND the use of the 7.* VirtualBox versions since they are not Licence compatible, and they ARE WITH known issues.
 </p>
 
 </section>
 <section>
-<h3 id="1.2">2 - Setting up virtual machine</h3>
+<h3 id="1.2">2 - Setting up the Virtual Machine</h3>
 <p>
-	The simplest way is to use our setup scripts fow Windows (a) or Linux/macOS (b). Before running any of them, download the small boot file "loop_rh_uti.vdi" from <a href="https://github.com/kl3eo/room-house/tree/main/rh" target=new>github</a>
-.	On Linux, place it to "/opt" folder where the script will find it. On Windows, take it to the new folder which is created by the script (see the code).
+	The simplest way is to use our setup scripts fow Windows or Linux/macOS. Before running any of them, download the small boot file "loop_rh_demo.vdi" from <a href="https://github.com/kl3eo/RoomHouse/tree/main/boot/rh" target=new>github</a>
+.	On Linux, place it to "/opt" folder where the script will find it. On Windows, place it to the new folder which is created by the script (see the code).
 </p>
 
 <p>
@@ -465,25 +473,26 @@ It has since been run inside the <a href="https://room-house.com/space/" target=
 <p>
 	On Linux or Mac, here is our script to create the virtual machine name "RH".
 </p>
-<figure class="codebox"><pre><code>#!/bin/bash
+<figure class="codebox"><pre><code>
+#!/bin/bash
 
 mkdir -p ~/VB && cd ~/VB
 
-if [ -f /opt/loop_rh_uti.vdi ]; then
-        cp -a /opt/loop_rh_uti.vdi ./
+if [ -f /opt/loop_rh_demo.vdi ]; then
+        cp -a /opt/loop_rh_demo.vdi ./
 else
-        echo File /opt/loop_rh_uti.vdi not found. Exiting
+        echo File /opt/loop_rh_demo.vdi not found. Exiting
         exit
 fi
 
-vboxmanage createvm --name RHU --ostype RedHat_64 --register --basefolder `pwd`
-mv loop_rh_uti.vdi RHU/ && cd RHU
-vboxmanage modifyvm RHU --memory 6144 --cpus 4 --audio none --firmware efi --nic1 bridged --nictype1 virtio --bridgeadapter1 enp0s31f6
-vboxmanage createmedium --filename 4G.vdi --size 4096
-vboxmanage storagectl RHU --name SATA --add sata
-vboxmanage storageattach RHU --storagectl SATA --medium loop_rh_uti.vdi --port 0 --type hdd
-vboxmanage storageattach RHU --storagectl SATA --medium 4G.vdi --port 1 --type hdd
-vboxmanage modifyvm RHU --boot1 disk --boot2 none --boot3 none --boot4 none
+vboxmanage createvm --name RH --ostype RedHat_64 --register --basefolder `pwd`
+mv loop_rh_demo.vdi RH/ && cd RH
+vboxmanage modifyvm RH --memory 6144 --cpus 4 --audio none --firmware efi --nic1 bridged --nictype1 virtio --bridgeadapter1 enp0s31f6
+vboxmanage createmedium --filename 4GDEMO.vdi --size 4096
+vboxmanage storagectl RH --name SATA --add sata
+vboxmanage storageattach RH --storagectl SATA --medium loop_rh_demo.vdi --port 0 --type hdd
+vboxmanage storageattach RH --storagectl SATA --medium 4GDEMO.vdi --port 1 --type hdd
+vboxmanage modifyvm RH --boot1 disk --boot2 none --boot3 none --boot4 none
 
 
 </code></pre></figure>
@@ -496,22 +505,22 @@ vboxmanage modifyvm RHU --boot1 disk --boot2 none --boot3 none --boot4 none
 	Also replace "Intel(R) Ethernet Connection I219-LM" in command #3 with your host's network adapter's name. You can learn what it is from the graphics VirtualBox Manager 
 	(see picture). Copy the adapter's name from there and paste it between the quotes after the --bridgeadapter1 flag where now it's "Intel(R) Ethernet Connection I219-LM".
 </p>
-	<img src="https://room-house.com/img/man1.png">
+	<img src="/img/man1.png">
 
 <figure class="codebox"><pre><code>
 1. vboxmanage createvm --name RH --ostype RedHat_64 --register --basefolder "C:\Users\Bob\VMs"
 2. cd "C:\Users\Bob\VMs\RH"
 3. vboxmanage modifyvm RH --memory 6144 --cpus 4 --audio none --firmware efi --nic1 bridged --nictype1 virtio --bridgeadapter1 "Intel(R) Ethernet Connection I219-LM"
-4. vboxmanage createmedium --filename 4G.vdi --size 4096
+4. vboxmanage createmedium --filename 4GDEMO.vdi --size 4096
 5. vboxmanage storagectl RH --name SATA --add sata
 
 </code></pre></figure>
-<p>Now download "loop_rh_uti.vdi" from github link above and place it to the same folder where you're running commands (it's "C:\Users\Bob\VMs\RH"), and proceed with command #6.
+<p>Now download "loop_rh_demo.vdi" from github link above and place it to the same folder where you're running commands (it's "C:\Users\Bob\VMs\RH"), and proceed with command #6.
 </p>
 <figure class="codebox"><pre><code>
-6. vboxmanage internalcommands sethduuid loop_rh_uti.vdi
-7. vboxmanage storageattach RH --storagectl SATA --medium loop_rh_uti.vdi --port 0 --type hdd
-8. vboxmanage storageattach RH --storagectl SATA --medium 4G.vdi --port 1 --type hdd
+6. vboxmanage internalcommands sethduuid loop_rh_demo.vdi
+7. vboxmanage storageattach RH --storagectl SATA --medium loop_rh_demo.vdi --port 0 --type hdd
+8. vboxmanage storageattach RH --storagectl SATA --medium 4GDEMO.vdi --port 1 --type hdd
 9. vboxmanage modifyvm RH --boot1 disk --boot2 none --boot3 none --boot4 none
 
 </code></pre></figure>
@@ -526,11 +535,11 @@ vboxmanage modifyvm RHU --boot1 disk --boot2 none --boot3 none --boot4 none
 	Once you have successfully created the "RH" virtual machine, click on the "Start" button in the graphics VirtualBox Manager's menu.
 	Next, you will see the blue screen with 5 fields, where only first four fields are required. Fill these fields one by one:
 </p>
-	<img src="https://room-house.com/img/man2.png">
+	<img src="/img/man2.png">
 	
 <p>
-1. Username - type "vg_11"
-2. Password - type "aqua"
+1. Username - type "demo"
+2. Password - type "demo"
 3. IP - type ANY free IP address from your local subnet. If your router is "192.168.0.1" and your host computer is "192.168.0.10", then may be "192.168.0.100" is free? You can try it.
 4. Gateway - type "192.168.0.1" or "192.168.1.1" or whatever your local subnet router's internal IP is.
 5. Leave it blank, it's not required now.
@@ -545,14 +554,13 @@ Wait patiently and see what is going on, it may take some minutes to download, u
 Once this process has finished, you will see the "login" prompt on the bottom line (see pictures).
 </p>
 <h4 id="dnld">Downloading..</h4>
-<img src="https://room-house.com/img/man3.png">
+<img src="/img/man3.png">
 <h4 id="unpc">..Unpacking & Starting services..</h4>
-<img src="https://room-house.com/img/man4.png">
+<img src="/img/man4.png">
 <h4 id="cmpl">..Complete</h4>
-<img src="https://room-house.com/img/man5.png">
+<img src="/img/man5.png">
 <p>
-After the very first startup, until the Tower has been configured, the bottom line reads as "uti login:" - you will change the Tower's name from "uti" to its real name later.
-In this example pictures, the tower's name was already configured by us as "iron", and its internal IP had been chosen "192.168.88.202" by us, because our local subnet is "192.168.88.0/24".
+In this example picture above, the tower's name default is "uti", and its internal IP was chosen "192.168.88.201" on the blue screen, because our local subnet is "192.168.88.0/24".
 </p>
 </section>
 </section>
@@ -564,7 +572,7 @@ In this example pictures, the tower's name was already configured by us as "iron
 <p>
 	Room-House Tower can be configured by editing options in WebAdmin interface. Below is a list of WebAdmin menus:
 </p>
-<img src="https://room-house.com/img/man6.png">
+
 <dl>
 	<dt>Settings</dt>
 	<dd>
@@ -572,48 +580,60 @@ In this example pictures, the tower's name was already configured by us as "iron
 	</dd>
 	<dt>Users</dt>
 	<dd>
-		Can add/edit/remove users with their passwords, and separately add/edit/remove Rooms. Also can bind a Room to a User which becomes its Master.
+		Can add/edit/remove Tenants and separately add/edit/remove Aparts. Also can bind an Apart to a Tenant which becomes its master.
 	</dd>
-	<dt>Logs</dt>
+	<dt>Stats</dt>
 	<dd>
-		Some legacy logging is enabled on default.
+		Each Tower generates traffic which is valuable and we're accounting the Room-House coins for it.
 	</dd>
 	<dt>Info</dt>
 	<dd>
-		Allows you to tweak server processes.
+		Allows you to tweak server processes, free space, restart Kurento and more.
 	</dd>
 </dl>
 
 <aside class="infobox">
-	When changing values in Settings, it's always necessary to "Save" the new values with a right column top button click.
+	When changing values in Settings, it's good to "Save" the new values with a right column top button click. NB: any click on Save" returns you to the Login page.
 </aside>
 
 </section>
 <section>
 <h3 id="2.2">2 - Login & Password</h3>
-<img src="https://room-house.com/img/man7.png">
+<img src="/img/man7.png">
 <p>
 	Login allows different users to access different features in WebAdmin.
 	Each login has its own permissions. Setting up user login is easily done via the WebAdmin.
+</p>
+<p>	
 	The Room-House Tower owner's login is "admin" and in Settings there is a way to change the admin's password.
+</p>
+<p>
 	The Room-House Tower owner and admin are the same, the first thing the admin MUST DO is CHANGE THE DEFAULT ADMIN'S PASSWORD!
-	Go to Settings menu, click on "change" next to "Admin key" and replace the default with some phrase, press Enter and then click on the astersik. 
-	Please write down the admin's new password which shows after clicking on the asterisk. After that, click on "Save" and re-login, testing your new admin password.
+</p>
+<p>
+	Go to Settings menu, click on "change" next to "Admin key" and replace the default "parol765" with some word(s) - but IT IS NOT THE PASSWORD!!!, press Enter and then write down the new password which shows up.  
+	Or later, you may <span style="font-weight:bold;text-decoration:underline">click on the red exclamation [!]</span>.
+</p>
+<p>
+	Please <span style="font-weight:bold">write down</span> the admin's new password which shows <span style="font-weight:bold">after clicking on the red exclamation [!]</span>. After that, click on "Save" and re-login, testing your new admin password.
 </p>
 <aside class="warnbox">
-	If you didn't write down your new admin's password and can't remember it, you will have to stop this virtual machine, 
-	then replace file "loop_rh_uti.vdi" located in your VB folder with the same file from the github. Doing this, you lose all changes to the R-H configuration that you may have done so far. 
-	Restart your VM and change the default password again. Please be advised to lock your computer while going out, 
-	because one can change the admin's password replacing the current "loop_rh_uti.vdi" with the default file! 
-	Anyone who has access to your computer may do so and then login to WebAdmin as you - to prevent this, lock your computer before leaving your place.
+	If you didn't write down your new admin's password and can't remember it, you will have to re-build this virtual machine if you created a Snapshot (see 3.1 below), or even drop it - 
+	then replace file "loop.vdi" located in your VB folder with the same file from the github or received from R-H team. Doing this, you lose all changes to the R-H configuration that you may have done so far. 
+	Restart your VM and change the default password again - but this time, please write down the new admin password! -- Please be advised to lock your computer while going out, because someone can change the admin's password! 
+	Anyone who has access to your computer may do so and then login to WebAdmin as you - to prevent this, lock your computer screen before leaving your place, or just Logout from WebAdmin by click in the right corner of the upper Menu.
 </aside>
 
 <p>
-	To access the WebAdmin the first time after the very first Tower startup, go to URL: "https://192.168.8.100/cgi/genc/cp" 
-	- here we assume that "192.168.0.100" is the one IP you've chosen on the "blue screen" during the startup.
-	Please disregard the browser warning or complaining about the wrong certificate, because you're accessing the internal local IP and not the fully qualified
-	DNS name, while the certificate is good for the latter which you will be using after the configuration is complete.
+	To access the WebAdmin after the first Tower startup, go to URL: "https://192.168.8.100/cgi/genc/cp" 
+	- here we assume "192.168.0.100" is IP you've chosen on the "blue screen" during the startup.
+</p>
+<p>
+	Please ignore the browser warning or complaining about the wrong certificate, because you're accessing the internal local IP and not the fully qualified
+	DNS name, while the certificate is good only for the latter.
 	Enter "admin" into the top field, and "ed838432" into the password field. This is the default admin's password that you must change now.
+</p>
+<p>
 	Please CHANGE the admin's password in the Settings menu as we have already urged you to do!
 </p>
 
@@ -621,12 +641,32 @@ In this example pictures, the tower's name was already configured by us as "iron
 
 <section>
 <h3 id="2.3">3 - Settings</h3>
-
+<img src="/img/man6.png">
 <p>
-Change the "Host" to the Tower name, the one that you have received from us on condition of the lease. Then change the "External_IP" to the static IP of your router.
-Because you are using VirtualBox environment, there is no Wi-Fi on this system. Later you may also need other "Settings" options.
-Do save the changes you've made clicking the top button in the right column. Check if the URL "https://your_tower_name.room-house.com" is alive in the internet. 
+Because you are using VirtualBox environment, there is no Wi-Fi on this system.
+</p>
+<p>
+Now change the "Host" to your host name, and domain to your domain name. If you change "Host" to "online", and domain to "mydomain.com", then your Tower has an URL "https://online.mydomain.com".
+</p>
+<p>
+Change the bogus "External_IP" (111.111.111.111) to the static IP of your router. Wait 10 sec for Kurento reload. 
+</p>
+<p>
+NB: you may need to do it manually if the auto-reload fails. Go to Info menu and check that Kurento is running - if not, restart it with a button.
+</p>
+<p>
+Do save the changes you've made clicking the top button in the right column. This will send you back to Login screen. 
+</p>
+<p>
+Check if the URL "https://online.mydomain.com" is accessible in the internet. 
 It will eventually be, if not already, - first you'd have to do the correct "Port Forwarding". - Read the next Chapter of this Manual how to do it.
+</p>
+<p>
+To work correctly, upload your "cert.pem" and "key.pem" for "online.mydomain.com" - you can make them in Certbot, but make sure to use <span style="font-weight:bold">--key-type rsa</span> flag with Certbot.
+If you use another algorithm making keys, there's an error while uploading them. 
+</p>
+<p>
+After success in uploading new RSA certs, wait for about 1 min till you see "OK", then your Tower has your own domain name.
 </p>
 
 </section>
@@ -634,67 +674,203 @@ It will eventually be, if not already, - first you'd have to do the correct "Por
 <section>
 <h3 id="2.4">4 - Port Forwarding</h3>
 <p>
-	To access Room-House from internet, TCP port 443 must be open. This is true when your host has a direct link to internet. However,
-	in most cases it is behind the firewall of the router. This is why the port forwarding is required. First, your static IP is proxied by the Room-House.
-	From the proxy, web requests are forwarded to your router. And from the router, they are forwarded to TCP port 443 on "192.168.0.100" which is what
+	To access Room-House from internet, TCP port 443 must be open. This is very true when your host has a direct link to internet. However,
+	in most cases it is behind the firewall of your router. This is why the port forwarding is required. From the router, requests are forwarded to TCP port 443 on "192.168.0.100" which is what
 	you've assigned to the VM and typed in the "blue screen" form during the startup. Now you have to configure the "Port Forwarding" on your router. 
-	If the router's port 443 is not busy yet, assign this port to be forwarded to "192.168.0.100" port 443. But if it is busy, then assign ANY TCP free router port, for example, 8943, 
-	to be forwarded to TCP port 443 of "192.168.0.100". 
-	And in the end <a href="https://club.room-house.com" target=new>contact us</a> and tell us which port of the router has been assigned (8943 or 443, or other) 
-	so that our Room-House proxy does the correct forwarding of all web requests to your router.
+	If the router's port 443 is not busy yet, assign this port to be forwarded to "192.168.0.100" port 443. But if it is busy, like by the host's Apache running on it, 
+	configure your host's Apache config to proxy based on "name.domain" to your virtual machine's Apache: (see example)
+</p>
+<figure class="codebox"><pre><code>
+
+Header always set Strict-Transport-Security "max-age=0; includeSubdomains;"
+Header set Access-Control-Allow-Origin "*"
+Header set Access-Control-Allow-Credentials "true"
+Header set Access-Control-Max-Age "0"
+Header set Access-Control-Allow-Headers "Content-Type"
+
+SSLProxyEngine on
+SSLProxyVerify off
+SSLProxyCheckPeerCN on
+SSLProxyCheckPeerName on
+SSLProxyCheckPeerExpire on
+SSLProxyProtocol all -SSLv2 -SSLv3 -TLSv1
+
+ProxyPreserveHost On
+ProxyRequests Off
+
+RewriteEngine On
+RewriteRule /(.*) wss://192.168.88.100:8443/$1 [P,L]
+RewriteCond %{HTTP:Upgrade} !=websocket [NC]
+RewriteRule /(.*) https://192.168.88.100:8443/$1 [P,L]
+
+ProxyPass / https://192.168.88.100:443/
+ProxyPassReverse / https://192.168.88.100:443/
+
+ProxyPass "/groupcall" "wss://192.168.88.100:8443/groupcall"
+ProxyPassReverse "/groupcall" "wss://192.168.88.100:8443/groupcall"
+
+</code></pre>
+
+</figure>
+<p>
+	Besides 443, you have to forward the range 1025-65535 of the UDP ports from the router to the VM. 
 </p>
 <p>
-	Beside this one TCP port, also you have to forward the range 1025-65535 UDP ports from the router to "192.168.0.100". 
-	NB: if working without domain names, forward TCP ports 8453 and 18443 and then accept browser's warning to open https://your_external_ip:18443, 
-	and the https://your_external_ip:8453/cgi/genc/cp to open the admin's interface.
+	NB: if working without domain names, e.g. no DNS available, forward TCP port 8443 from the router to the VM and then ignore browser's cert warning for https://your_external_ip:8443.
 </p>
-
 <aside class="warnbox">
-	If you've found port forwarding difficult, as you probably must have, discuss these matters with your system administrator.
+	If you've found port forwarding difficult, as you must have, discuss these matters with your system administrator.
 </aside>
 </section>
 
 <section>
-<h3 id="2.5">5 - Users & Aparts</h3>
+<h3 id="2.5">5 - Tenants & Aparts</h3>
 <p>
-	By default, the Room-House Tower has no Users or Aparts. To add those, the WebAdmin allows to be configured properly.
-	A typical Users configuration looks like this (Table 1):
+	By default, the Room-House Tower has no Tenants or Aparts. To add those, the WebAdmin allows to be configured properly.
+	A typical configuration looks like this (Table 1):
 </p>
-<img src="https://room-house.com/img/man8.png">
+<img src="/img/man8.png">
 
 <p>
-	In the example above, "fuji" can login to the WebAdmin (https://roma.room-house.com/cgi/genc/cp) by typing <code>9</code> as username and the password <code>510516</code>. Also,
-	"fuji" can enter the locked Lobby of the Tower "roma" (https://roma.room-house.com) by typing <code>9510516</code> right after the captcha.
-</p>
-
-<p>
-	The Tower owner creates/edits/removes Users with access to the Lobby (https://tower_name.room-house.com). That is, when the Lobby of the Tower is locked, 
-	"normal" users must have an ID and a password to access it; however, the Tower can assign an Apart ownership to a User, by selecting "Owner" from the
-	right table column. This User becomes the nominal "owner" (or the "master") of selected Apart and can create other users with access to it. There are two types of Users
-	that the Tower creates: 1. normal users who have access to the Lobby when it's locked 2. those assigned to be masters of Aparts who can create
-	other Users with access to this property. This is simple to understand, for example, the Tower gives the key to the Office Manager and the Manager makes keys for every staff member.
-</p>
-
-<p>
-	When Users are assigned as new owners to Aparts, it's not possible to see or change their password, or even remove them altogether. 
-	This is a security measure to protect the Apart owner/master and their office staff (or their family)
-	from any trouble that may occur, being accidentally deleted from the Table 1 or having a password stolen by an intruder. This is why assigning
-	a User to be the owner/master of an Apart, the Tower owner is asked the HARD way to write down the username and password of the User, for no other reason than it's
-	not possible to see them again after the assignment. 
+	In the example above, "Ronnie" can login to the WebAdmin (https://online.mydomain.com/cgi/genc/cp) by typing <code>6</code> as username and the password <code>842555</code>. Also,
+	"Ronnie" can enter the locked Lobby of the Tower "online" (https://online.mydomain.com) by typing <code>6842555</code> next to the captcha - if captcha is "1234" then it's "12346842555".
 </p>
 <p>
-	After receiving "keys" from the Tower, the Apart owner can change the "door lock", i.e. change their password so that the Tower owner cannot enter their Apart as this is a sold property.
-	This way R-H protects Apart owners right for the property they buy from Tower owners.
+	The Tower owner creates/edits/removes Tenants with guaranteed access to the Lobby (i.e. https://online.mydomain.com). When the Lobby door is locked, 
+	Tenants can still access it. The Tower owner can assign an Apart to a Tenant by selecting Apart from the right column "Owner" in Table 1. 
+	This Tenant becomes the "master" of this Apart and can then create other Tenants with access to this Apart. Example "Clarcke" is the master of the "Bachelors" Apart. 
+</p>
+<p>	
+	That much said, there are two types of Tenants: 1. those who only have password to access Lobby when it's locked (e.g. Ronnie); and 
+	2. those assigned master of an Apart (e.g. Clarcke) who besides their own access to the Lobby and the Apart can also create other Tenants with access to this Apart (but not to the Lobby! Because Lobby is the Tower owner's own Apart). 
+</p>
+<p>	
+	This is simple to understand - the Tower owner gives the Office master key to the Office Manager who makes keys for every staff member.
 </p>
 <p>
-
-	The Tower owner creates Aparts or Offices in the "Aparts" section (see Table 1). Assigning this Apart to a User in Table 1 makes it "immutable" - 
-	it cannot be renamed or deleted. Again, this is a protective measure because normally assigning ownership is a result of a purchase, 
-	so Apart ownership rights must be guaranteed by the Tower and protected against unauthorized or accidental changes.
+	When a Tenant becomes master of an Apart, it's not possible to see or change their password, nor even remove this Tenant - example "Clarcke".
+	This is a security measure to protect the Apart master from being accidentally deleted, or password stolen. 
+	This is why assigning a Tenant to be the master of an Apart, the Tower owner is requested to write down the login and password of the assigned Tenant for no other reason than that it's
+	not possible to see it again after this assignment has been done. 
+</p>
+<p>
+	Upon receiving the Apart's mastership from the Tower owner, the Apart master can change their own password. Normally Tenants cannot change their own password, except Aparts masters.
+</p>
+<img src="/img/man8a.png">
+<p>
+	The Tower owner creates Aparts in the "Aparts" section (Table 2). Tower owner can set the number of rooms in an Apart by clicking on the number in N_ROOMS column of Table 2. 
+	Assigning any Apart to a Tenant in Table 1 makes it "immutable" in Table 2 - it cannot be renamed or deleted. Again, this is done for security because assigning Apart can be result of a purchase, 
+	so Apart master's rights must be guaranteed and protected against unauthorized or accidental changes.
 </p>
 
 </section>
+<section>
+<h3 id="2.6">6 - Apart Configuration</h3>
+<img src="/img/man10.png">
+<p>
+Configuring Apart is much like configuring Tower (see Picture) - with an add-on: a button to change the Apart's master password. 
+Also the "Aparts" section is missing - because the Apart master cannot create new Aparts, only the Tower owner can do it.
+</p>
+<p>
+Notice the empty field named "chairs" - this is a very important parameter that the master of Apart MUST set.
+Unless this number is set (default is EMPTY!), the Apart is not usable because there is no door to it: instead of the door there'd be "Whitelabel Error"; and the Apart master sets this parameter to an integer bertween 0 and 7.
+Number of "chairs" means number of people who can switch on their camera while in the Apart. 
+If the master sets it to zero, no guest can do it - everyone has to ask the Apart master (a.k.a. GURU) by clicking on the yellow bell in the menu. 
+</p>
+<p>
+Only Tenants are allowed to switch on/off their cameras as they wish. 
+So for example if there are 2 Tenants present in the Room, and a Guru is present, and the number of chairs for this Apart is set to 4 - then there is only one chair left for a guest. 
+If there are two guests present, one of them can switch on their camera, but the other cannot and has to click the bell to ask Guru to activate their camera.
+</p>
+</section>
+<section>
+<h3 id="2.7">7 - Cinemas Configuration</h3>
+<img src="/img/man11.png">
+<p>
+Configuring Cinema hall is much like configuring Apart (see Picture) - with some specific rules and a "Mode" button that is not for all Aparts. 
+Writing this Chapter I assume that you're the Cinema Blue Hall master and have received the master's password from the Tower owner who has created "BLUEHALL" as a new Apart and assigned you as its master.
+</p>
+<p>
+First, about the two rules. A. Do not add Tenants - this is not a good idea. So, no Tenants. B. Keep the number of chairs "0" - for the same reason as Rule A.
+</p>
+<p>
+And the "Mode" can be toggled between "Normal" and "Demo". Try both modes and check the entrance to the Hall: https://your_tower_full_domain_name/#BLUEHALL, you wll understand the difference.
+When the mode is "Normal", there is a normal door to enter the Hall. Use this mode to get inside the Hall with your "master" password - doing it you receive a cookie for 10 days. 
+After you've received this master's cookie, switch the "Mode" to "Demo" - everyone else will NOT use the door and instead will go to the Cinema with a "click-and-enter" way of getting inside.
+So, the "Normal" mode is for you, only, and the "Demo" mode is for all others, i.e. Cinema goers.
+</p>
+<p>
+After your 10-day cookie expires, repeat the whole thing to get a new 10-day cookie by switching mode to "Normal", getting inside, and switching the mode back to "Demo".
+</p>
+<img src="/img/man11a.png">
+<p>
+If you're the Tower owner and want to have all three possible Cinema Halls functional - Green, Red and Blue - then create three new Aparts named "GREENHALL", "REDHALL" and "BLUEHALL" 
+and assign them to three new Tenants, who of course can be the same person. 
+</p>
+<p>
+Then all three new Halls WebAdmin settings MUST BE visited by their masters, and the "chairs" field MUST BE set to 0 manually - only then the new Halls become functional. 
+And you've read about this already in "Configuring Aparts" section above.
+</p>
+</section>
+<section>
+<h3 id="2.8">8 - Changing Host Name</h3>
+<img src="/img/man12.png">
+<p>
+In "Settings", if the Domain is "mydomain.com", and the current value of the Host is "online", 
+and the Certbot RSA keys for "online.mydomain.com" are uploaded successfully, then the Tower address is "https://online.mydomain.com". And everything works fine.
+</p>
+<p>
+But what happens if you've uploaded "wildcard" RSA keys good for "*.mydomain.com"? Your Tower is still working fine. Moreover, now you can add ANOTHER TOWER with address, 
+let's say, "mybesttower.mydomain.com". How? Simple - change the Host in "Settings" to "mybesttower", - and this is it, then set "chairs" in the "Users" section of the menu.
+</p>
+<p>
+Now check https://mybesttower.mydomain.com - and it's working! you have either of the two Towers working.. how so? Do not forget that both "online.mydomain.com" and "mybesttower.mydomain.com" MUST resolve to the same
+static IP of your router, and in case the port forwarding is done by the host Apache - then both these names must be forwarded to the bridged virtual internal IP.
+</p>
+<p>
+If you're following the line, changing the Host in "Settings" is equivalent to switching between working Towers. Now it's Tower1, then it's Tower2, then again Tower1, Tower3, etc. 
+What are situations when one has need to switch Towers? that's a more difficult question, but if you want it, you must have it.
+</p>
+</section>
+<section>
+<h3 id="2.9">9 - Work Without DNS</h3>
+<p>
+In "Settings", change Host value to the first octet of your router's static IP. For example, if it's "81.84.186.123" then set Host to "81". Go to "Users" and set "chairs" manually, again.
+</p>
+<p>
+To work without domain name, you may have to forward port 8443 from the router to the VM. Probably it's free on the router, because it's not a standard port. 
 
+And Apache proxy can't help with IP-only setup because it'd need good certs which you don't have or can't use.
+</p>
+<p>
+Now open https://81.84.186.123:8443 - And everything works fine. The WebAdmin then would be at https://81.84.186.123:8443/cgi/genc/cp. 
+Ignore the browser warning and complains about SSL certificate - because you're not using any domain name.
+<br>
+NB: if the port 443 is free, then the URL is just https://your_ip and https://your_ip/cgi/genc/cp, i.e. no 8443 port required.
+</p>
+<img src="/img/man12a.jpg">
+</section>
+</section>
+<section>
+<h2 id="3">3 - Backup</h2>
+<section>
+<h3 id="3.1">1 - VirtualBox Snapshot</h3>
+<p>
+Use VirtualBox manager to create a backup of your Tower. It's called "snapshot" in the VB menu. One good moment to create a snapshot is this (see Picture). 
+</p>
+<img src="/img/man9.png">
+<p>
+While building the Tower - which means the very first time you load the files and unpack them - there is a 20-sec pause when the system holds on in waiting for activation of all devices.
+Click on "Pause" and then create the Snapshot#1. This is the point that you will be able to return to and re-build your Tower from scratch.
+</p>
+<p>
+In a similar way create other snapshots in VirtualBox at different stages that will be your Tower backup files.
+</p>
+<p>
+On Linux, another way to create a backup is to use rsync when the VM is switched off.
+</p>
+
+</section>
 </section>
 </div> <!-- manual-content -->
 	<a class="top-button" href="#top">^</a>
