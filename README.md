@@ -1,6 +1,5 @@
 #   Room-House 
-Copyright (c) 2021-2025 Alex Shevlaquov alex@motivation.ru
-All Rights Reserved.
+Copyright (c) 2021-2027 Alex Shevlaquov alex@motivation.ru
 
 folder "manual" contains PDFs and HTML
 
